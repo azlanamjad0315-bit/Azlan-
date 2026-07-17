@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,900&family=Inter:wght@300;400;600;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  
+  --color-pizza-orange: #F27D26;
+  --color-pizza-red: #FF4400;
+  --color-pizza-yellow: #D13000;
+  --color-pizza-dark: #050505;
+  --color-pizza-darker: #050505;
+  --color-pizza-gray: #1a1a1a;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-pizza-dark text-white font-sans antialiased selection:bg-pizza-orange selection:text-white overflow-x-hidden;
+    cursor: none;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-2xl border border-white/5;
+  }
+  
+  .text-glow {
+    filter: drop-shadow(0 0 30px rgba(242, 125, 38, 0.4));
+  }
+  
+  .box-glow {
+    box-shadow: 0 0 30px rgba(242, 125, 38, 0.2);
+  }
+  
+  .box-glow-strong {
+    box-shadow: 0 0 40px rgba(242, 125, 38, 0.4);
+  }
+
+  .pizza-shadow {
+    box-shadow: 0 50px 100px -20px rgba(0,0,0,0.8), 0 30px 60px -30px rgba(242, 125, 38, 0.2);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
